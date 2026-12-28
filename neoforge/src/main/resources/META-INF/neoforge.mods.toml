@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="wayward_realms_entities"
+version="${version}"
+displayName="Wayward Realms Entities"
+description="Recruit villagers to defend their village on foot or horseback."
+
+[[dependencies.wayward_realms_entities]]
+modId="minecraft"
+type="required"
+versionRange="[26.2,26.3)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wayward_realms_entities]]
+modId="neoforge"
+type="required"
+versionRange="[26.2.0.95,)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="wayward_realms_entities.mixins.json"

@@ -1,0 +1,58 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base.archivesName = 'wayward-realms-entities-neoforge'
+
+sourceSets {
+    gametest {
+        java.srcDir '../common/src/gametest/java'
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+neoForge {
+    version = rootProject.neoforge_version
+    mods {
+        wayward_realms_entities {
+            sourceSet sourceSets.main
+        }
+        wayward_realms_entities_tests {
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        server {
+            server()
+            loadedMods = [project.neoForge.mods.wayward_realms_entities]
+            gameDirectory = file('run-server')
+        }
+        client {
+            client()
+            loadedMods = [project.neoForge.mods.wayward_realms_entities]
+            gameDirectory = file('run-client')
+        }
+        gametest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = layout.buildDirectory.dir('gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'wayward_realms_entities_tests'
+            systemProperty 'wayward.testStructureRoot', file('src/gametest/resources').absolutePath
+            programArguments.addAll '--tests', 'wayward_realms_entities_tests:*',
+                    '--report', layout.buildDirectory.file('gametest-results.xml').get().asFile.absolutePath
+        }
+    }
+}
+
+sourceSets.main {
+    java.srcDirs '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}

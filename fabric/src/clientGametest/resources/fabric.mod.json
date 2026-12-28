@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "wayward_realms_entities_client_tests",
+  "version": "1",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.waywardrealms.entities.test.GuardClientTest"]
+  },
+  "depends": {
+    "wayward_realms_entities": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

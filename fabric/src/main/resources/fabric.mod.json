@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "wayward_realms_entities",
+  "version": "${version}",
+  "name": "Wayward Realms Entities",
+  "description": "Recruit villagers to defend their village on foot or horseback.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.waywardrealms.entities.EntitiesMod"] },
+  "mixins": ["wayward_realms_entities.mixins.json"],
+  "depends": { "java": ">=25", "minecraft": "26.2", "fabricloader": ">=0.19.3", "fabric-api": "*" }
+}
