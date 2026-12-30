@@ -37,6 +37,21 @@ special abilities and player-only moves such as Riptide are not guaranteed.
 ```
 
 Use the non-sources jar from `fabric/build/libs/` or `neoforge/build/libs/`.
-CI builds both loaders without publishing. The optional client GameTest needs
-a graphical session. The guard skin is original; geometry and equipment layers
-come from the installed game.
+The optional client GameTest needs a graphical session. The guard skin is
+original; geometry and equipment layers come from the installed game.
+
+## Releases
+
+Branch pushes and pull requests run the read-only Java 25 build for Fabric and
+NeoForge. Only a push to `main` after both builds pass can invoke the shared
+ScryHat release and catalog workflow. Pull requests never publish.
+
+Entities is unreleased. Merge the shared catalog entry before enabling this
+workflow on `main`. Only a change to the root `release.json` requests a release.
+For an intentional release, update `mod_version` in `gradle.properties` and
+include exactly these three fields in `release.json`:
+
+- `version`: must match the version in both built JAR descriptors exactly.
+  The workflow does not inject a version.
+- `channel`: `stable` for `x.y.z` or `beta` for `x.y.z-beta.N`.
+- `changelog`: plain text describing the changes.
