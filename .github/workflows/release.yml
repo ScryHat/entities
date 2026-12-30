@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -22,3 +22,10 @@ jobs:
           java-version: '25'
       - name: Build Fabric and NeoForge
         run: ./gradlew --no-daemon clean :fabric:build :neoforge:build
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-mod.yml@a2a37050120c1d9899409e52a5f5f55d3695a6cb
